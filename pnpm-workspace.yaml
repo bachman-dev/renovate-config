@@ -7,4 +7,4 @@ allowBuilds:
 overrides:
   # Renovate pins tar@7.5.23, which has many open advisories (all fixed in 8.0.2+).
   # Remove once Renovate depends on a patched tar.
-  tar: ^8.0.2
+  tar: 8.1.2
