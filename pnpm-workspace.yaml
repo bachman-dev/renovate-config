@@ -9,7 +9,7 @@ overrides:
   # Renovate can't bump them to a version that fails pnpm's minimum release age.
   # Remove each once upstream dependents pull in a patched version.
   # cross-spawn <7.1.0: GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh
-  cross-spawn: 7.1.2
+  cross-spawn: 8.0.0
   # glob >=9 <14.0.6: GHSA-3g3m-2fjr-6pw4, GHSA-qxr8-q827-836c (no patched 10.x or 13.x)
   glob@>=9.0.0 <14.0.6: 14.0.7
   # minimatch >=7 <11.0.8: GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 (no patched 9.x or 10.x)
