@@ -75,6 +75,11 @@
       "dependencyDashboardApproval": true,
       "automerge": false,
       "platformAutomerge": false
+    },
+    {
+      "description": "Legacy projects stay on TypeScript 6.x, the last release line before tsgo (TypeScript 7+); move to the modern config before upgrading",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
     }
   ]
 }

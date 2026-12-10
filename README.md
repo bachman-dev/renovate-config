@@ -17,7 +17,7 @@ This config includes the `oxlint-tsgolint` logic described below: pinned `typesc
 
 ## `jsapp-legacy`
 
-Use this config for legacy JS/TS applications on TypeScript 6 and lower. TypeScript is updated normally from npm (patch updates are automerged, minor and major updates require approval).
+Use this config for legacy JS/TS applications on TypeScript 6 and lower. TypeScript is updated normally from npm (patch updates are automerged, minor and major updates require approval), but is capped below TypeScript 7 (`allowedVersions: "<7"`) so legacy projects stay on the 6.x line, which continues to receive security updates. Switch to `jsapp` before moving a project to TypeScript 7+.
 
 ```json
 {
@@ -42,7 +42,7 @@ Use this config with JS/TS libraries.
 
 ## `jslib-legacy`
 
-Use this config for legacy JS/TS libraries on TypeScript 6 and lower.
+Use this config for legacy JS/TS libraries on TypeScript 6 and lower. Like `jsapp-legacy`, TypeScript (including `peerDependencies` ranges) is capped below TypeScript 7; switch to `jslib` or `jslib-preview` before moving a library to TypeScript 7+.
 
 ```json
 {

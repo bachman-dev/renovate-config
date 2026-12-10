@@ -1,0 +1,10 @@
+{
+  "name": "fixture-ts6",
+  "private": true,
+  "devDependencies": {
+    "typescript": "6.0.2"
+  },
+  "peerDependencies": {
+    "typescript": "^6.0.0"
+  }
+}
