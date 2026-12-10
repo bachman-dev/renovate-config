@@ -15,4 +15,4 @@ overrides:
   # minimatch >=7 <11.0.8: GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4 (no patched 9.x or 10.x)
   minimatch@>=7.0.0 <11.0.8: 11.0.10
   # tar <8.0.2: many advisories; Renovate pins tar@7.5.23
-  tar: 8.1.2
+  tar: 8.1.5
