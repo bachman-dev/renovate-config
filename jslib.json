@@ -3,7 +3,7 @@
   "description": "Renovate config that should be used for any JS/TS libraries",
   "extends": ["config:best-practices", ":pinOnlyDevDependencies", ":gitSignOff"],
   "dependencyDashboard": {
-    "header": "# Dependency Dashboard \n\n **Renovate Config**: [bachman-dev/renovate-config:jslib](https://github.com/bachman-dev/renovate-config/blob/main/jslib.json)"
+    "header": "# Dependency Dashboard \n\n **Renovate Config**: [bachman-dev/renovate-config:jslib](https://github.com/bachman-dev/renovate-config/blob/main/jslib.json)\n\n> [!NOTE]\n> After March 31, 2027, this preset will pin TypeScript (both `typescript`/`tsc` and `tsrs`) to the version supported by an expected `oxlint-tsgolint` installation. Libraries on TypeScript 6 and lower should switch to `github>bachman-dev/renovate-config:jslib-legacy` before then. To test this behavior in newer TypeScript libraries before it is switched into `jslib`, use `github>bachman-dev/renovate-config:jslib-preview`."
   },
   "configMigration": true,
   "schedule": ["* * 1-7 * */7"],
