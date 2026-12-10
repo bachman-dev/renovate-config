@@ -70,7 +70,7 @@ Use this config to test the upcoming `jslib` TypeScript pinning (see `jsapp`) in
 ## `oxlint-tsgolint` (deprecated)
 
 > [!WARNING]
-> This config is deprecated. Its logic (plus `tsrs` support) is built into `jsapp` and `jslib-preview`, and will be built into `jslib` after March 31, 2027.
+> This config is deprecated and will stop working after the first Sunday in April 2027 (April 4), and is not guaranteed to be available for the first Sunday in May 2027 (May 2). Its logic (plus `tsrs` support) is built into `jsapp` and `jslib-preview`, and will be built into `jslib` after March 31, 2027.
 >
 > - Applications on the default config: remove it when switching to `jsapp`.
 > - Libraries on `jslib`: remove it starting Monday, March 8, 2027 (after the first Sunday in March) and before the first Sunday in April 2027 (April 4) to avoid disruptions.
