@@ -1,9 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Renovate config that should be used for any JS/TS applications",
+  "description": "DEPRECATED: Renovate config for JS/TS applications; use jsapp or jsapp-legacy instead. Will be discontinued on March 31, 2027.",
   "extends": ["config:best-practices", ":pinAllExceptPeerDependencies", ":gitSignOff"],
   "dependencyDashboard": {
-    "header": "# Dependency Dashboard \n\n **Renovate Config**: [bachman-dev/renovate-config](https://github.com/bachman-dev/renovate-config/blob/main/default.json)"
+    "header": "# Dependency Dashboard \n\n **Renovate Config**: [bachman-dev/renovate-config](https://github.com/bachman-dev/renovate-config/blob/main/default.json)\n\n> [!WARNING]\n> The default `github>bachman-dev/renovate-config` preset is deprecated and will be discontinued on March 31, 2027. Switch to `github>bachman-dev/renovate-config:jsapp` for applications on TypeScript 7 and newer, or to `github>bachman-dev/renovate-config:jsapp-legacy` for applications on TypeScript 6 and lower. If you also extend the deprecated `github>bachman-dev/renovate-config:oxlint-tsgolint` config, remove it when switching to `jsapp`, which already includes its TypeScript pinning."
   },
   "configMigration": true,
   "schedule": ["* * 1-7 * */7"],

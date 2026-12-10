@@ -1,0 +1,12 @@
+{
+  "name": "fixture",
+  "private": true,
+  "dependencies": {
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "oxlint-tsgolint": "7.0.2005",
+    "tsrs": "7.1.0-rc.3",
+    "typescript": "7.0.2"
+  }
+}

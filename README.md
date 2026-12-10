@@ -2,14 +2,27 @@
 
 This repo contains configurations for Renovate. These settings are set to my liking and may change at any time, so I don't recommend using them on your own projects. That said, feel free to use this as a reference if you're trying to configure Renovate yourself.
 
-## Default
+## `jsapp`
 
-Use this config for JS/TS applications.
+Use this config for JS/TS applications on TypeScript 7 and newer.
 
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>bachman-dev/renovate-config"]
+  "extends": ["github>bachman-dev/renovate-config:jsapp"]
+}
+```
+
+This config includes the `oxlint-tsgolint` logic described below: pinned `typescript` and `tsrs` versions are kept matched to the TypeScript version that `oxlint-tsgolint` supports, and all three are updated together in a single "TypeScript" group. `tsrs` is expected to publish versions that match TypeScript's (e.g. `7.1.x` once TypeScript 7.1 is stable); a pinned prerelease such as `7.1.0-rc.3` is left alone until `oxlint-tsgolint` supports a newer stable version. Version ranges (e.g. `^7.0.0`) are not touched by this logic and are pinned as usual.
+
+## `jsapp-legacy`
+
+Use this config for legacy JS/TS applications on TypeScript 6 and lower. TypeScript is updated normally from npm (patch updates are automerged, minor and major updates require approval), but is capped below TypeScript 7 (`allowedVersions: "<7"`) so legacy projects stay on the 6.x line, which continues to receive security updates. Switch to `jsapp` before moving a project to TypeScript 7+.
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>bachman-dev/renovate-config:jsapp-legacy"]
 }
 ```
 
@@ -24,24 +37,57 @@ Use this config with JS/TS libraries.
 }
 ```
 
-## `oxlint-tsgolint`
+> [!NOTE]
+> After March 31, 2027, `jslib` will pin TypeScript (both `typescript`/`tsc` and `tsrs`) to the version supported by an expected `oxlint-tsgolint` installation, the same way `jsapp` does. Libraries on TypeScript 6 and lower should switch to `jslib-legacy` before then, and newer libraries can use `jslib-preview` to try the new behavior now. Libraries that also extend `oxlint-tsgolint` should remove it starting Monday, March 8, 2027 (after the first Sunday in March) and before the first Sunday in April 2027 (April 4) to avoid disruptions, or right away if switching to `jslib-preview`.
 
-Oxlint uses `oxlint-tsgolint` when it's configured to do type-aware linting. This config establishes a Custom Manager that keeps a repository's TypeScript version matched to the current `oxlint-tsgolint` version, as their versions are derived from their supported TS version + a small patch incrament (e.g. a version for TypeScript 7.0.2 may look like 7.0.2001).
+## `jslib-legacy`
 
-For projects that are using `oxlint-tsgolint`, extend the `oxlint-tsgolint` config *in addition to* the default or `jslib` config.
+Use this config for legacy JS/TS libraries on TypeScript 6 and lower. Like `jsapp-legacy`, TypeScript (including `peerDependencies` ranges) is capped below TypeScript 7; switch to `jslib` or `jslib-preview` before moving a library to TypeScript 7+.
 
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>bachman-dev/renovate-config", "github>bachman-dev/renovate-config:oxlint-tsgolint"]
+  "extends": ["github>bachman-dev/renovate-config:jslib-legacy"]
 }
 ```
-> [!NOTE]
-> In the near future, when we are able to fully support TypeScript 7+, extending this config will become part of the normal copy-paste items instead of its own section, as only legacy projects should opt to not use this config.
+
+## `jslib-preview`
+
+Use this config to test the upcoming `jslib` TypeScript pinning (see `jsapp`) in JS/TS libraries on TypeScript 7 and newer.
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>bachman-dev/renovate-config:jslib-preview"]
+}
+```
+
+## Default (deprecated)
+
+> [!WARNING]
+> The default config (`github>bachman-dev/renovate-config`) is deprecated and will be discontinued on March 31, 2027. Switch to `jsapp` (TypeScript 7 and newer) or `jsapp-legacy` (TypeScript 6 and lower) instead. If you also extend `oxlint-tsgolint`, remove it when switching to `jsapp`.
+
+## `oxlint-tsgolint` (deprecated)
+
+> [!WARNING]
+> This config is deprecated and will stop working after the first Sunday in April 2027 (April 4), and is not guaranteed to be available for the first Sunday in May 2027 (May 2). Its logic (plus `tsrs` support) is built into `jsapp` and `jslib-preview`, and will be built into `jslib` after March 31, 2027.
+>
+> - Applications on the default config: remove it when switching to `jsapp`.
+> - Libraries on `jslib`: remove it starting Monday, March 8, 2027 (after the first Sunday in March) and before the first Sunday in April 2027 (April 4) to avoid disruptions.
+> - Libraries on `jslib-preview`: remove it right away.
+
+Oxlint uses `oxlint-tsgolint` when it's configured to do type-aware linting. This config establishes a Custom Manager that keeps a repository's TypeScript version matched to the current `oxlint-tsgolint` version, as their versions are derived from their supported TS version + a small patch increment (e.g. a version for TypeScript 7.0.2 may look like 7.0.2001). It is extended *in addition to* another config, and shows its deprecation warning in the Dependency Dashboard footer so the other config's header is kept:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>bachman-dev/renovate-config:jslib", "github>bachman-dev/renovate-config:oxlint-tsgolint"]
+}
+```
 
 # Development
 
-We use mise-en-place for tool and environment management. Create a `mise.local.toml` in the project's directory, set a `RENOVATE_TOKEN` with the [correct permissions as described in the Renovate docs](), and use the test commands to evaluate changes -- either `test:local` for package rule evaluations, or `test:gitHub` for PR and other GitHub specific integration.
+We use mise-en-place for tool and environment management. Create a `mise.local.toml` in the project's directory, set a `RENOVATE_TOKEN` with the [correct permissions as described in the Renovate docs](), and use the test commands to evaluate changes -- either `test:local` for package rule evaluations, or `test:github` for PR and other GitHub specific integration.
 
 ```shell
 mise install
@@ -55,4 +101,4 @@ pnpm test:local
 pnpm test:github
 ```
 
-There are also individual local tests for each config in case only one needs to be run.
+There are also individual local tests for each config (e.g. `pnpm test:jsapp`) in case only one needs to be run. Each runs Renovate in lookup-only dry-run mode against the matching fixture in `test/fixtures/`. Note that Renovate's `local` platform only sees files tracked by git, so stage any new fixture files before running them. CI runs `pnpm validate` followed by `pnpm test:local` on every pull request and push to `main`.

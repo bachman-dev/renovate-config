@@ -1,0 +1,103 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate config for JS/TS applications on TypeScript 7 and newer; pins TypeScript (typescript/tsc and tsrs) to the version oxlint-tsgolint supports",
+  "extends": ["config:best-practices", ":pinAllExceptPeerDependencies", ":gitSignOff"],
+  "dependencyDashboard": {
+    "header": "# Dependency Dashboard \n\n **Renovate Config**: [bachman-dev/renovate-config:jsapp](https://github.com/bachman-dev/renovate-config/blob/main/jsapp.json)"
+  },
+  "configMigration": true,
+  "schedule": ["* * 1-7 * */7"],
+  "timezone": "America/New_York",
+  "prHourlyLimit": 0,
+  "labels": ["dependencies"],
+  "assignees": ["bachmacintosh"],
+  "rebaseWhen": "behind-base-branch",
+  "platformCommit": "enabled",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "platformAutomerge": true,
+    "schedule": ["* 0-3 * * 0"],
+    "labels": []
+  },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Pin TypeScript (typescript/tsc and tsrs) to the version oxlint-tsgolint supports",
+      "managerFilePatterns": ["/(^|/)package\\.json$/"],
+      "matchStrings": [
+        "\"(?<depName>typescript|tsrs)\"\\s*:\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)\""
+      ],
+      "depTypeTemplate": "devDependencies",
+      "packageNameTemplate": "oxlint-tsgolint",
+      "datasourceTemplate": "npm",
+      "extractVersionTemplate": "^(?<version>\\d+\\.\\d+\\.\\d+)\\d{3}$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "The custom manager owns pinned TypeScript and tsrs versions",
+      "matchManagers": ["npm"],
+      "matchDepNames": ["typescript", "tsrs"],
+      "matchDepTypes": ["dependencies", "devDependencies"],
+      "matchCurrentValue": "/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/",
+      "enabled": false
+    },
+    {
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest", "pinDigest"],
+      "automerge": true,
+      "platformAutomerge": true
+    },
+    {
+      "matchUpdateTypes": ["pin", "pinDigest"],
+      "schedule": ["at any time"]
+    },
+    {
+      "matchPackageNames": [
+        "/^@bachmacintosh/",
+        "/^@bachman-dev/",
+        "@cloudflare/workers-types",
+        "@octokit/types",
+        "@octokit/webhooks-types",
+        "discord-api-types",
+        "renovate"
+      ],
+      "schedule": ["at any time"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "matchDepNames": ["typescript", "tsrs"],
+      "matchUpdateTypes": ["patch"],
+      "labels": ["typescript"],
+      "commitMessageTopic": "TypeScript development version",
+      "automerge": true,
+      "platformAutomerge": true
+    },
+    {
+      "matchDepNames": ["typescript", "tsrs"],
+      "matchUpdateTypes": ["major", "minor"],
+      "labels": ["typescript"],
+      "commitMessageTopic": "TypeScript development version",
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "TypeScript, tsrs, and oxlint-tsgolint move as one",
+      "matchDepNames": ["typescript", "tsrs", "oxlint-tsgolint"],
+      "matchDepTypes": ["dependencies", "devDependencies"],
+      "groupName": "TypeScript",
+      "groupSlug": "typescript",
+      "labels": ["typescript"]
+    },
+    {
+      "matchPackageNames": ["typescript"],
+      "matchDepTypes": ["peerDependencies"],
+      "labels": ["typescript"],
+      "commitMessageTopic": "supported TypeScript versions",
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "platformAutomerge": false
+    }
+  ]
+}

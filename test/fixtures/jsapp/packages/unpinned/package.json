@@ -1,0 +1,7 @@
+{
+  "name": "fixture-unpinned",
+  "private": true,
+  "devDependencies": {
+    "typescript": "^7.0.0"
+  }
+}

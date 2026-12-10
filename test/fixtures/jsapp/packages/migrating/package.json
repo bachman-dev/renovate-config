@@ -1,0 +1,9 @@
+{
+  "name": "fixture-migrating",
+  "private": true,
+  "devDependencies": {
+    "oxlint-tsgolint": "7.0.2009",
+    "tsrs": "7.0.0",
+    "typescript": "6.0.3"
+  }
+}

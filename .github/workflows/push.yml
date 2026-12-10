@@ -17,3 +17,7 @@ jobs:
           require-lockfile: true
       - name: Run Validator
         run: pnpm validate
+      - name: Run Renovate Dry Run
+        run: pnpm test:local
+        env:
+          RENOVATE_PLATFORM: local

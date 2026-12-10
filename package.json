@@ -6,10 +6,14 @@
   "scripts": {
     "test:default": "cd test/fixtures/default && RENOVATE_CONFIG_FILE=$OLDPWD/default.json LOG_LEVEL=debug renovate --dry-run=lookup",
     "test:github": "LOG_LEVEL=debug renovate --platform=github --dry-run bachman-dev/renovate-config",
+    "test:jsapp": "cd test/fixtures/jsapp && RENOVATE_CONFIG_FILE=$OLDPWD/jsapp.json LOG_LEVEL=debug renovate --dry-run=lookup",
+    "test:jsapp-legacy": "cd test/fixtures/jsapp-legacy && RENOVATE_CONFIG_FILE=$OLDPWD/jsapp-legacy.json LOG_LEVEL=debug renovate --dry-run=lookup",
     "test:jslib": "cd test/fixtures/jslib && RENOVATE_CONFIG_FILE=$OLDPWD/jslib.json LOG_LEVEL=debug renovate --dry-run=lookup",
-    "test:local": "pnpm run test:default && pnpm run test:jslib && pnpm run test:oxlint-tsgolint",
+    "test:jslib-legacy": "cd test/fixtures/jslib-legacy && RENOVATE_CONFIG_FILE=$OLDPWD/jslib-legacy.json LOG_LEVEL=debug renovate --dry-run=lookup",
+    "test:jslib-preview": "cd test/fixtures/jslib-preview && RENOVATE_CONFIG_FILE=$OLDPWD/jslib-preview.json LOG_LEVEL=debug renovate --dry-run=lookup",
+    "test:local": "pnpm run test:default && pnpm run test:jsapp && pnpm run test:jsapp-legacy && pnpm run test:jslib && pnpm run test:jslib-legacy && pnpm run test:jslib-preview && pnpm run test:oxlint-tsgolint",
     "test:oxlint-tsgolint": "cd test/fixtures/oxlint-tsgolint && RENOVATE_CONFIG_FILE=$OLDPWD/oxlint-tsgolint.json LOG_LEVEL=debug renovate --dry-run=lookup",
-    "validate": "renovate-config-validator --strict && renovate-config-validator --strict --no-global default.json && renovate-config-validator --strict --no-global jslib.json && renovate-config-validator --strict --no-global oxlint-tsgolint.json"
+    "validate": "renovate-config-validator --strict && renovate-config-validator --strict --no-global default.json && renovate-config-validator --strict --no-global jsapp.json && renovate-config-validator --strict --no-global jsapp-legacy.json && renovate-config-validator --strict --no-global jslib.json && renovate-config-validator --strict --no-global jslib-legacy.json && renovate-config-validator --strict --no-global jslib-preview.json && renovate-config-validator --strict --no-global oxlint-tsgolint.json"
   },
   "keywords": [],
   "author": "",
