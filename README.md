@@ -38,7 +38,7 @@ Use this config with JS/TS libraries.
 ```
 
 > [!NOTE]
-> After March 31, 2027, `jslib` will pin TypeScript (both `typescript`/`tsc` and `tsrs`) to the version supported by an expected `oxlint-tsgolint` installation, the same way `jsapp` does. Libraries on TypeScript 6 and lower should switch to `jslib-legacy` before then, and newer libraries can use `jslib-preview` to try the new behavior now. Libraries that also extend `oxlint-tsgolint` should remove it after the first Monday in March 2027 (March 1) and before the first Sunday in April 2027 (April 4) to avoid disruptions, or right away if switching to `jslib-preview`.
+> After March 31, 2027, `jslib` will pin TypeScript (both `typescript`/`tsc` and `tsrs`) to the version supported by an expected `oxlint-tsgolint` installation, the same way `jsapp` does. Libraries on TypeScript 6 and lower should switch to `jslib-legacy` before then, and newer libraries can use `jslib-preview` to try the new behavior now. Libraries that also extend `oxlint-tsgolint` should remove it starting Monday, March 8, 2027 (after the first Sunday in March) and before the first Sunday in April 2027 (April 4) to avoid disruptions, or right away if switching to `jslib-preview`.
 
 ## `jslib-legacy`
 
@@ -73,7 +73,7 @@ Use this config to test the upcoming `jslib` TypeScript pinning (see `jsapp`) in
 > This config is deprecated. Its logic (plus `tsrs` support) is built into `jsapp` and `jslib-preview`, and will be built into `jslib` after March 31, 2027.
 >
 > - Applications on the default config: remove it when switching to `jsapp`.
-> - Libraries on `jslib`: remove it after the first Monday in March 2027 (March 1) and before the first Sunday in April 2027 (April 4) to avoid disruptions.
+> - Libraries on `jslib`: remove it starting Monday, March 8, 2027 (after the first Sunday in March) and before the first Sunday in April 2027 (April 4) to avoid disruptions.
 > - Libraries on `jslib-preview`: remove it right away.
 
 Oxlint uses `oxlint-tsgolint` when it's configured to do type-aware linting. This config establishes a Custom Manager that keeps a repository's TypeScript version matched to the current `oxlint-tsgolint` version, as their versions are derived from their supported TS version + a small patch increment (e.g. a version for TypeScript 7.0.2 may look like 7.0.2001). It is extended *in addition to* another config, and shows its deprecation warning in the Dependency Dashboard footer so the other config's header is kept:

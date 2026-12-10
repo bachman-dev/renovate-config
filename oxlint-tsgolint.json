@@ -2,7 +2,7 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "DEPRECATED: Keeps TypeScript pinned to a release oxlint-tsgolint supports. Use jsapp or jslib-preview instead, which include this logic.",
   "dependencyDashboard": {
-    "footer": "> [!WARNING]\n> The `github>bachman-dev/renovate-config:oxlint-tsgolint` config is deprecated. Applications switching from the default config to `github>bachman-dev/renovate-config:jsapp` should remove it when they switch. Libraries on `github>bachman-dev/renovate-config:jslib` should remove it after the first Monday in March 2027 (March 1) and before the first Sunday in April 2027 (April 4); libraries on `github>bachman-dev/renovate-config:jslib-preview` should remove it right away."
+    "footer": "> [!WARNING]\n> The `github>bachman-dev/renovate-config:oxlint-tsgolint` config is deprecated. Applications switching from the default config to `github>bachman-dev/renovate-config:jsapp` should remove it when they switch. Libraries on `github>bachman-dev/renovate-config:jslib` should remove it starting Monday, March 8, 2027 (after the first Sunday in March) and before the first Sunday in April 2027 (April 4); libraries on `github>bachman-dev/renovate-config:jslib-preview` should remove it right away."
   },
   "customManagers": [
     {
