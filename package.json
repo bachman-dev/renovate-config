@@ -19,7 +19,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "renovate": "45.14.1"
+    "renovate": "45.20.1"
   },
   "devEngines": {
     "packageManager": {
