@@ -185,7 +185,7 @@ overrides:
   cross-spawn: 8.0.0
   glob@>=9.0.0 <14.0.6: 15.0.2
   minimatch@>=7.0.0 <11.0.8: 11.0.10
-  tar: 8.1.2
+  tar: 8.1.5
 
 importers:
 
@@ -2363,8 +2363,8 @@ packages:
     resolution: {integrity: sha512-yEFYrVhod+hdNyx7g5Bnkkb0G6si8HJurOoOEgC8B/O0uXLHlaey/65KRv6cuWBNhBgHKAROVpc7QyYqE5gFng==}
     engines: {node: '>=20'}
 
-  tar@8.1.2:
-    resolution: {integrity: sha512-yzdgDKPqRFlEYBtTJVP91hT2zyTwadRzAALlGccmGhNYucV2iJyShQLTdSAh/YY9efLmjNjkktsvAwhVg6Sifw==}
+  tar@8.1.5:
+    resolution: {integrity: sha512-59kJNNa8gqGzB/R+qFijxZx6HY0ItDoEutkEG9BY00b4vbJ9F3QdP4jLg9LkP6sG0fPSBL9wVSCrEhFRHEbjaA==}
     engines: {node: '>=22'}
 
   tinyglobby@0.2.17:
@@ -3358,7 +3358,7 @@ snapshots:
       p-limit: 2.3.0
       semver: 7.8.6
       strip-ansi: 6.0.1
-      tar: 8.1.2
+      tar: 8.1.5
       tinylogic: 2.0.0
       treeify: 1.1.0
       tslib: 2.9.1
@@ -4617,7 +4617,7 @@ snapshots:
       nopt: 10.0.1
       proc-log: 7.0.0
       semver: 7.8.6
-      tar: 8.1.2
+      tar: 8.1.5
       tinyglobby: 0.2.17
       undici: 8.14.1
       which: 7.0.0
@@ -4961,7 +4961,7 @@ snapshots:
       slugify: 1.6.9
       source-map-support: 0.5.21
       strip-json-comments: 5.1.0
-      tar: 8.1.2
+      tar: 8.1.5
       toml-eslint-parser: 1.0.3
       upath: 3.0.8
       url-join: 5.2.0
@@ -5140,7 +5140,7 @@ snapshots:
 
   tagged-tag@1.0.0: {}
 
-  tar@8.1.2: {}
+  tar@8.1.5: {}
 
   tinyglobby@0.2.17:
     dependencies:
