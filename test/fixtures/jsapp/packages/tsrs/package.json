@@ -1,0 +1,9 @@
+{
+  "name": "fixture-tsrs",
+  "private": true,
+  "devDependencies": {
+    "oxlint": "1.0.0",
+    "tsrs": "7.1.0-rc.3",
+    "typescript": "7.0.2"
+  }
+}

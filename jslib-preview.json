@@ -1,9 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Preview of the upcoming jslib config for JS/TS libraries on TypeScript 7 and newer; pins TypeScript (typescript/tsc and tsrs) to the version oxlint-tsgolint supports",
+  "description": "Preview of the upcoming jslib config for JS/TS libraries on TypeScript 7 and newer; pins TypeScript (typescript/tsc) to the version oxlint-tsgolint supports, while tsrs updates on its own",
   "extends": ["config:best-practices", ":pinOnlyDevDependencies", ":gitSignOff"],
   "dependencyDashboard": {
-    "header": "# Dependency Dashboard \n\n **Renovate Config**: [bachman-dev/renovate-config:jslib-preview](https://github.com/bachman-dev/renovate-config/blob/main/jslib-preview.json)\n\n> [!NOTE]\n> This preset previews TypeScript pinning that will be switched into `github>bachman-dev/renovate-config:jslib` after March 31, 2027: TypeScript (both `typescript`/`tsc` and `tsrs`) is pinned to the version supported by an expected `oxlint-tsgolint` installation."
+    "header": "# Dependency Dashboard \n\n **Renovate Config**: [bachman-dev/renovate-config:jslib-preview](https://github.com/bachman-dev/renovate-config/blob/main/jslib-preview.json)\n\n> [!NOTE]\n> This preset previews TypeScript pinning that will be switched into `github>bachman-dev/renovate-config:jslib` after March 31, 2027: TypeScript (`typescript`/`tsc`) is pinned to the version supported by an expected `oxlint-tsgolint` installation. `tsrs` is not tied to `oxlint-tsgolint`, since projects that use `tsrs` for type-aware linting don't install `oxlint-tsgolint`; it is updated on its own, and its minor and major updates still need approval like TypeScript's."
   },
   "configMigration": true,
   "schedule": ["* * 1-7 * */7"],
@@ -23,10 +23,10 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Pin TypeScript (typescript/tsc and tsrs) to the version oxlint-tsgolint supports",
+      "description": "Pin TypeScript (typescript/tsc) to the version oxlint-tsgolint supports",
       "managerFilePatterns": ["/(^|/)package\\.json$/"],
       "matchStrings": [
-        "\"(?<depName>typescript|tsrs)\"\\s*:\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)\""
+        "\"(?<depName>typescript)\"\\s*:\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)\""
       ],
       "depTypeTemplate": "devDependencies",
       "packageNameTemplate": "oxlint-tsgolint",
@@ -36,9 +36,9 @@
   ],
   "packageRules": [
     {
-      "description": "The custom manager owns pinned TypeScript and tsrs versions",
+      "description": "The custom manager owns pinned TypeScript versions",
       "matchManagers": ["npm"],
-      "matchDepNames": ["typescript", "tsrs"],
+      "matchDepNames": ["typescript"],
       "matchDepTypes": ["dependencies", "devDependencies"],
       "matchCurrentValue": "/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/",
       "enabled": false
@@ -76,7 +76,6 @@
       "matchDepNames": ["typescript", "tsrs"],
       "matchUpdateTypes": ["patch"],
       "labels": ["typescript"],
-      "commitMessageTopic": "TypeScript development version",
       "automerge": true,
       "platformAutomerge": true
     },
@@ -84,14 +83,18 @@
       "matchDepNames": ["typescript", "tsrs"],
       "matchUpdateTypes": ["major", "minor"],
       "labels": ["typescript"],
-      "commitMessageTopic": "TypeScript development version",
       "dependencyDashboardApproval": true,
       "automerge": false,
       "platformAutomerge": false
     },
     {
-      "description": "TypeScript, tsrs, and oxlint-tsgolint move as one",
-      "matchDepNames": ["typescript", "tsrs", "oxlint-tsgolint"],
+      "matchDepNames": ["typescript"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "commitMessageTopic": "TypeScript development version"
+    },
+    {
+      "description": "TypeScript and oxlint-tsgolint move as one",
+      "matchDepNames": ["typescript", "oxlint-tsgolint"],
       "matchDepTypes": ["dependencies", "devDependencies"],
       "groupName": "TypeScript",
       "groupSlug": "typescript",

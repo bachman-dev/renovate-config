@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Renovate config for JS/TS applications on TypeScript 7 and newer; pins TypeScript (typescript/tsc and tsrs) to the version oxlint-tsgolint supports",
+  "description": "Renovate config for JS/TS applications on TypeScript 7 and newer; pins TypeScript (typescript/tsc) to the version oxlint-tsgolint supports, while tsrs updates on its own",
   "extends": ["config:best-practices", ":pinAllExceptPeerDependencies", ":gitSignOff"],
   "dependencyDashboard": {
     "header": "# Dependency Dashboard \n\n **Renovate Config**: [bachman-dev/renovate-config:jsapp](https://github.com/bachman-dev/renovate-config/blob/main/jsapp.json)"
@@ -23,10 +23,10 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Pin TypeScript (typescript/tsc and tsrs) to the version oxlint-tsgolint supports",
+      "description": "Pin TypeScript (typescript/tsc) to the version oxlint-tsgolint supports",
       "managerFilePatterns": ["/(^|/)package\\.json$/"],
       "matchStrings": [
-        "\"(?<depName>typescript|tsrs)\"\\s*:\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)\""
+        "\"(?<depName>typescript)\"\\s*:\\s*\"(?<currentValue>\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)\""
       ],
       "depTypeTemplate": "devDependencies",
       "packageNameTemplate": "oxlint-tsgolint",
@@ -36,9 +36,9 @@
   ],
   "packageRules": [
     {
-      "description": "The custom manager owns pinned TypeScript and tsrs versions",
+      "description": "The custom manager owns pinned TypeScript versions",
       "matchManagers": ["npm"],
-      "matchDepNames": ["typescript", "tsrs"],
+      "matchDepNames": ["typescript"],
       "matchDepTypes": ["dependencies", "devDependencies"],
       "matchCurrentValue": "/^\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?$/",
       "enabled": false
@@ -69,7 +69,6 @@
       "matchDepNames": ["typescript", "tsrs"],
       "matchUpdateTypes": ["patch"],
       "labels": ["typescript"],
-      "commitMessageTopic": "TypeScript development version",
       "automerge": true,
       "platformAutomerge": true
     },
@@ -77,14 +76,18 @@
       "matchDepNames": ["typescript", "tsrs"],
       "matchUpdateTypes": ["major", "minor"],
       "labels": ["typescript"],
-      "commitMessageTopic": "TypeScript development version",
       "dependencyDashboardApproval": true,
       "automerge": false,
       "platformAutomerge": false
     },
     {
-      "description": "TypeScript, tsrs, and oxlint-tsgolint move as one",
-      "matchDepNames": ["typescript", "tsrs", "oxlint-tsgolint"],
+      "matchDepNames": ["typescript"],
+      "matchUpdateTypes": ["major", "minor", "patch"],
+      "commitMessageTopic": "TypeScript development version"
+    },
+    {
+      "description": "TypeScript and oxlint-tsgolint move as one",
+      "matchDepNames": ["typescript", "oxlint-tsgolint"],
       "matchDepTypes": ["dependencies", "devDependencies"],
       "groupName": "TypeScript",
       "groupSlug": "typescript",

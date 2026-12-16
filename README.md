@@ -13,7 +13,9 @@ Use this config for JS/TS applications on TypeScript 7 and newer.
 }
 ```
 
-This config includes the `oxlint-tsgolint` logic described below: pinned `typescript` and `tsrs` versions are kept matched to the TypeScript version that `oxlint-tsgolint` supports, and all three are updated together in a single "TypeScript" group. `tsrs` is expected to publish versions that match TypeScript's (e.g. `7.1.x` once TypeScript 7.1 is stable); a pinned prerelease such as `7.1.0-rc.3` is left alone until `oxlint-tsgolint` supports a newer stable version. Version ranges (e.g. `^7.0.0`) are not touched by this logic and are pinned as usual.
+This config includes the `oxlint-tsgolint` logic described below: a pinned `typescript` version is kept matched to the TypeScript version that `oxlint-tsgolint` supports, and the two are updated together in a single "TypeScript" group. Version ranges (e.g. `^7.0.0`) are not touched by this logic and are pinned as usual.
+
+`tsrs` is not tied to `oxlint-tsgolint`: it is an alternative backend for Oxlint's type-aware linting, so projects that use it don't install `oxlint-tsgolint`. `tsrs` is updated on its own from npm, with the same rules as `typescript`: patch updates are automerged, and minor and major updates need approval in the Dependency Dashboard.
 
 ## `jsapp-legacy`
 
@@ -38,7 +40,7 @@ Use this config with JS/TS libraries.
 ```
 
 > [!NOTE]
-> After March 31, 2027, `jslib` will pin TypeScript (both `typescript`/`tsc` and `tsrs`) to the version supported by an expected `oxlint-tsgolint` installation, the same way `jsapp` does. Libraries on TypeScript 6 and lower should switch to `jslib-legacy` before then, and newer libraries can use `jslib-preview` to try the new behavior now. Libraries that also extend `oxlint-tsgolint` should remove it starting Monday, March 8, 2027 (after the first Sunday in March) and before the first Sunday in April 2027 (April 4) to avoid disruptions, or right away if switching to `jslib-preview`.
+> After March 31, 2027, `jslib` will pin TypeScript (`typescript`/`tsc`) to the version supported by an expected `oxlint-tsgolint` installation, and update `tsrs` on its own, the same way `jsapp` does. Libraries on TypeScript 6 and lower should switch to `jslib-legacy` before then, and newer libraries can use `jslib-preview` to try the new behavior now. Libraries that also extend `oxlint-tsgolint` should remove it starting Monday, March 8, 2027 (after the first Sunday in March) and before the first Sunday in April 2027 (April 4) to avoid disruptions, or right away if switching to `jslib-preview`.
 
 ## `jslib-legacy`
 
@@ -70,7 +72,7 @@ Use this config to test the upcoming `jslib` TypeScript pinning (see `jsapp`) in
 ## `oxlint-tsgolint` (deprecated)
 
 > [!WARNING]
-> This config is deprecated and will stop working after the first Sunday in April 2027 (April 4), and is not guaranteed to be available for the first Sunday in May 2027 (May 2). Its logic (plus `tsrs` support) is built into `jsapp` and `jslib-preview`, and will be built into `jslib` after March 31, 2027.
+> This config is deprecated and will stop working after the first Sunday in April 2027 (April 4), and is not guaranteed to be available for the first Sunday in May 2027 (May 2). Its logic (plus `tsrs` support, which is not tied to `oxlint-tsgolint`) is built into `jsapp` and `jslib-preview`, and will be built into `jslib` after March 31, 2027.
 >
 > - Applications on the default config: remove it when switching to `jsapp`.
 > - Libraries on `jslib`: remove it starting Monday, March 8, 2027 (after the first Sunday in March) and before the first Sunday in April 2027 (April 4) to avoid disruptions.
