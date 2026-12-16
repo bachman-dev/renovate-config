@@ -6,7 +6,6 @@
   },
   "devDependencies": {
     "oxlint-tsgolint": "7.0.2005",
-    "tsrs": "7.1.0-rc.3",
     "typescript": "7.0.2"
   }
 }
