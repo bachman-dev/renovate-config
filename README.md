@@ -64,6 +64,42 @@ Use this config to test the upcoming `jslib` TypeScript pinning (see `jsapp`) in
 }
 ```
 
+## `private`
+
+Use this config in private repos, *in addition to* one of the configs above. Merge queues in private repos require GitHub Enterprise, so PRs there merge one at a time and every merge rebuilds the ones still open. This config groups updates so there are fewer of them. It must come last, since later rules win:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>bachman-dev/renovate-config:jsapp", "github>bachman-dev/renovate-config:private"]
+}
+```
+
+| Group | Contains | Schedule |
+| --- | --- | --- |
+| `dependencies (non-major)` | npm patch updates and non-breaking minor updates, including pnpm catalogs and overrides | Same as base config |
+| `devDependencies (non-major)` | The same, for `devDependencies` | Same as base config |
+| `CI and toolchain` | GitHub Actions, Node.js, package managers, and mise tools | Same as base config |
+| `fast-moving packages` | Packages that release constantly, such as `@cloudflare/workers-types` and `renovate` | Sundays |
+| `first-party packages` | `@bachmacintosh/*` and `@bachman-dev/*` | At any time |
+
+These are kept out of the groups:
+
+- Major updates, which also need approval in the Dependency Dashboard.
+- Minor updates to 0.x packages, which can be breaking (except for fast-moving and first-party packages).
+- `typescript`, `oxlint-tsgolint`, and `tsrs`, which follow the base config. One update that needs approval would hold back its whole group.
+- Security updates, which open right away.
+
+If one package is breaking its group, give it its own PR from that repo's Renovate config until it's fixed:
+
+```json
+{
+  "packageRules": [{ "matchPackageNames": ["some-package"], "groupName": null }]
+}
+```
+
+Each private repo also needs these GitHub settings: allow auto-merge, require status checks to pass, require branches to be up to date before merging, and enable Dependabot alerts (Renovate uses them to open security updates).
+
 ## Default (deprecated)
 
 > [!WARNING]
@@ -103,4 +139,4 @@ pnpm test:local
 pnpm test:github
 ```
 
-There are also individual local tests for each config (e.g. `pnpm test:jsapp`) in case only one needs to be run. Each runs Renovate in lookup-only dry-run mode against the matching fixture in `test/fixtures/`. Note that Renovate's `local` platform only sees files tracked by git, so stage any new fixture files before running them. CI runs `pnpm validate` followed by `pnpm test:local` on every pull request and push to `main`.
+There are also individual local tests for each config (e.g. `pnpm test:jsapp`) in case only one needs to be run. The `private` config is tested on top of `jsapp` and `jslib` (`pnpm test:private-jsapp` and `pnpm test:private-jslib`), and is loaded as the repository's config so its rules apply last, like they do in a real repo. Each runs Renovate in lookup-only dry-run mode against the matching fixture in `test/fixtures/`. Note that Renovate's `local` platform only sees files tracked by git, so stage any new fixture files before running them. CI runs `pnpm validate` followed by `pnpm test:local` on every pull request and push to `main`.

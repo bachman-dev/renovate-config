@@ -1,0 +1,66 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Overlay for private repos, which have no merge queue: groups updates by risk so fewer PRs have to merge one at a time. Extend it after jsapp, jslib, or one of their variants",
+  "packageRules": [
+    {
+      "description": "Majors wait for approval in the Dependency Dashboard, and are not rebuilt every time something else merges",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
+      "rebaseWhen": "conflicted"
+    },
+    {
+      "description": "Group non-breaking npm updates; 0.x minors can be breaking, so they keep their own PRs",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["!peerDependencies"],
+      "matchPackageNames": ["!typescript", "!oxlint-tsgolint", "!tsrs"],
+      "matchJsonata": ["updateType = 'patch' or (updateType = 'minor' and isBreaking = false)"],
+      "groupName": "dependencies (non-major)",
+      "groupSlug": "dependencies-non-major"
+    },
+    {
+      "description": "Split development dependencies out, so a broken tool can't hold back what ships",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["devDependencies"],
+      "matchPackageNames": ["!typescript", "!oxlint-tsgolint", "!tsrs"],
+      "matchJsonata": ["updateType = 'patch' or (updateType = 'minor' and isBreaking = false)"],
+      "groupName": "devDependencies (non-major)",
+      "groupSlug": "dev-dependencies-non-major"
+    },
+    {
+      "description": "Group GitHub Actions and tool versions",
+      "matchManagers": ["github-actions", "mise", "nodenv", "nvm"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "CI and toolchain",
+      "groupSlug": "ci-toolchain"
+    },
+    {
+      "description": "Node.js and package manager versions in package.json belong with the toolchain",
+      "matchManagers": ["npm"],
+      "matchDepNames": ["node", "pnpm", "npm", "yarn"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "CI and toolchain",
+      "groupSlug": "ci-toolchain"
+    },
+    {
+      "description": "Packages that release constantly: one weekly PR instead of one per release",
+      "matchPackageNames": [
+        "@cloudflare/workers-types",
+        "@octokit/types",
+        "@octokit/webhooks-types",
+        "discord-api-types",
+        "renovate"
+      ],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "fast-moving packages",
+      "groupSlug": "fast-moving",
+      "schedule": ["* * * * 0"]
+    },
+    {
+      "description": "Our own packages still update at any time, but together",
+      "matchPackageNames": ["/^@bachmacintosh/", "/^@bachman-dev/"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "first-party packages",
+      "groupSlug": "first-party"
+    }
+  ]
+}
